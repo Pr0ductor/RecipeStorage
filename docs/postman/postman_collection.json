@@ -1,0 +1,502 @@
+{
+  "info": {
+    "_postman_id": "egorov-recipe-storage",
+    "name": "Recipe Storage API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "📁 Категории (Categories)",
+      "item": [
+        {
+          "name": "GET Все категории",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/categories",
+              "host": ["{{base_url}}"],
+              "path": ["api", "categories"]
+            }
+          }
+        },
+        {
+          "name": "POST Создать категорию",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"name\": \"Десерт\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/categories",
+              "host": ["{{base_url}}"],
+              "path": ["api", "categories"]
+            }
+          }
+        },
+        {
+          "name": "GET Категория по ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/categories/1",
+              "host": ["{{base_url}}"],
+              "path": ["api", "categories", "1"]
+            }
+          }
+        },
+        {
+          "name": "PUT Обновить категорию",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"name\": \"Завтраки и бранчи\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/categories/1",
+              "host": ["{{base_url}}"],
+              "path": ["api", "categories", "1"]
+            }
+          }
+        },
+        {
+          "name": "DELETE Удалить категорию",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/categories/5",
+              "host": ["{{base_url}}"],
+              "path": ["api", "categories", "5"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "🍽️ Рецепты (Recipes)",
+      "item": [
+        {
+          "name": "GET Все рецепты (поиск)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/recipes",
+              "host": ["{{base_url}}"],
+              "path": ["api", "recipes"]
+            }
+          }
+        },
+        {
+          "name": "POST Создать рецепт (полный)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"title\": \"Сырники с ягодами\",\n    \"description\": \"Нежные сырники с вишней и сметаной\",\n    \"prep_time\": 15,\n    \"cook_time\": 20,\n    \"difficulty\": \"easy\",\n    \"ingredients\": [\n        {\n            \"name\": \"Творог\",\n            \"amount\": \"500\",\n            \"unit\": \"г\"\n        },\n        {\n            \"name\": \"Яйца\",\n            \"amount\": \"2\",\n            \"unit\": \"шт\"\n        },\n        {\n            \"name\": \"Мука\",\n            \"amount\": \"4\",\n            \"unit\": \"ст.л\"\n        },\n        {\n            \"name\": \"Сахар\",\n            \"amount\": \"3\",\n            \"unit\": \"ст.л\"\n        },\n        {\n            \"name\": \"Вишня замороженная\",\n            \"amount\": \"200\",\n            \"unit\": \"г\"\n        }\n    ],\n    \"steps\": [\n        {\n            \"description\": \"Протереть творог через сито\",\n            \"order\": 1\n        },\n        {\n            \"description\": \"Добавить яйца, муку и сахар, замесить тесто\",\n            \"order\": 2\n        },\n        {\n            \"description\": \"Добавить вишню, аккуратно перемешать\",\n            \"order\": 3\n        },\n        {\n            \"description\": \"Сформировать сырники и обжарить на среднем огне по 4-5 минут с каждой стороны\",\n            \"order\": 4,\n            \"timer\": 10\n        }\n    ],\n    \"category\": [\n        {\n            \"id\": 1\n        },\n        {\n            \"id\": 6\n        }\n    ]\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/recipes",
+              "host": ["{{base_url}}"],
+              "path": ["api", "recipes"]
+            }
+          }
+        },
+        {
+          "name": "GET Рецепт по ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/recipes/1",
+              "host": ["{{base_url}}"],
+              "path": ["api", "recipes", "1"]
+            }
+          }
+        },
+        {
+          "name": "PUT Обновить рецепт",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"title\": \"Омлет с сыром и зеленью\",\n    \"description\": \"Простой и вкусный завтрак с добавлением свежей зелени\",\n    \"prep_time\": 5,\n    \"cook_time\": 10,\n    \"difficulty\": \"easy\",\n    \"ingredients\": [\n        {\n            \"name\": \"Яйца\",\n            \"amount\": \"3\",\n            \"unit\": \"шт\"\n        },\n        {\n            \"name\": \"Молоко\",\n            \"amount\": \"50\",\n            \"unit\": \"мл\"\n        },\n        {\n            \"name\": \"Сыр\",\n            \"amount\": \"50\",\n            \"unit\": \"г\"\n        },\n        {\n            \"name\": \"Соль\",\n            \"amount\": \"щепотка\",\n            \"unit\": \"\"\n        },\n        {\n            \"name\": \"Зелень (укроп, петрушка)\",\n            \"amount\": \"пучок\",\n            \"unit\": \"\"\n        },\n        {\n            \"name\": \"Масло сливочное\",\n            \"amount\": \"15\",\n            \"unit\": \"г\"\n        }\n    ],\n    \"steps\": [\n        {\n            \"description\": \"Взбить яйца с молоком и солью\",\n            \"order\": 1\n        },\n        {\n            \"description\": \"Натереть сыр на терке\",\n            \"order\": 2\n        },\n        {\n            \"description\": \"Мелко нарезать зелень\",\n            \"order\": 3\n        },\n        {\n            \"description\": \"Разогреть сковороду с маслом\",\n            \"order\": 4,\n            \"timer\": 1\n        },\n        {\n            \"description\": \"Вылить яичную смесь на сковороду\",\n            \"order\": 5\n        },\n        {\n            \"description\": \"Посыпать сыром и зеленью\",\n            \"order\": 6\n        },\n        {\n            \"description\": \"Жарить на среднем огне 7-8 минут\",\n            \"order\": 7,\n            \"timer\": 8\n        }\n    ],\n    \"category\": [\n        {\n            \"id\": 1\n        },\n        {\n            \"id\": 6\n        },\n        {\n            \"id\": 7\n        }\n    ]\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/recipes/1",
+              "host": ["{{base_url}}"],
+              "path": ["api", "recipes", "1"]
+            }
+          }
+        },
+        {
+          "name": "DELETE Удалить рецепт",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/recipes/3",
+              "host": ["{{base_url}}"],
+              "path": ["api", "recipes", "3"]
+            }
+          }
+        },
+        {
+          "name": "GET Поиск по названию",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/recipes?search=омлет",
+              "host": ["{{base_url}}"],
+              "path": ["api", "recipes"],
+              "query": [
+                {
+                  "key": "search",
+                  "value": "омлет"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "GET Фильтр по категории",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/recipes?category=1",
+              "host": ["{{base_url}}"],
+              "path": ["api", "recipes"],
+              "query": [
+                {
+                  "key": "category",
+                  "value": "1"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "GET Поиск по названию и категории",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/recipes?search=сыр&category=1",
+              "host": ["{{base_url}}"],
+              "path": ["api", "recipes"],
+              "query": [
+                {
+                  "key": "search",
+                  "value": "сыр"
+                },
+                {
+                  "key": "category",
+                  "value": "1"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "🧪 Тесты валидации и ошибок",
+      "item": [
+        {
+          "name": "POST Создать категорию с пустым именем",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"name\": \"\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/categories",
+              "host": ["{{base_url}}"],
+              "path": ["api", "categories"]
+            }
+          }
+        },
+        {
+          "name": "POST Создать дубликат категории",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"name\": \"Десерт\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/categories",
+              "host": ["{{base_url}}"],
+              "path": ["api", "categories"]
+            }
+          }
+        },
+        {
+          "name": "POST Создать рецепт без названия",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"title\": \"\",\n    \"ingredients\": [],\n    \"steps\": []\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/recipes",
+              "host": ["{{base_url}}"],
+              "path": ["api", "recipes"]
+            }
+          }
+        },
+        {
+          "name": "POST Создать рецепт без ингредиентов",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"title\": \"Тестовый рецепт\",\n    \"ingredients\": [],\n    \"steps\": [\n        {\n            \"description\": \"Шаг 1\",\n            \"order\": 1\n        }\n    ]\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/recipes",
+              "host": ["{{base_url}}"],
+              "path": ["api", "recipes"]
+            }
+          }
+        },
+        {
+          "name": "POST Создать рецепт без шагов",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"title\": \"Тестовый рецепт\",\n    \"ingredients\": [\n        {\n            \"name\": \"Ингредиент\",\n            \"amount\": \"1\",\n            \"unit\": \"шт\"\n        }\n    ],\n    \"steps\": []\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/recipes",
+              "host": ["{{base_url}}"],
+              "path": ["api", "recipes"]
+            }
+          }
+        },
+        {
+          "name": "POST Создать рецепт с неверной сложностью",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"title\": \"Тестовый рецепт\",\n    \"difficulty\": \"очень сложно\",\n    \"ingredients\": [\n        {\n            \"name\": \"Ингредиент\",\n            \"amount\": \"1\",\n            \"unit\": \"шт\"\n        }\n    ],\n    \"steps\": [\n        {\n            \"description\": \"Шаг 1\",\n            \"order\": 1\n        }\n    ]\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/recipes",
+              "host": ["{{base_url}}"],
+              "path": ["api", "recipes"]
+            }
+          }
+        },
+        {
+          "name": "GET Несуществующий рецепт",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/recipes/9999",
+              "host": ["{{base_url}}"],
+              "path": ["api", "recipes", "9999"]
+            }
+          }
+        },
+        {
+          "name": "GET Несуществующая категория",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/categories/9999",
+              "host": ["{{base_url}}"],
+              "path": ["api", "categories", "9999"]
+            }
+          }
+        },
+        {
+          "name": "DELETE Несуществующий рецепт",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/recipes/9999",
+              "host": ["{{base_url}}"],
+              "path": ["api", "recipes", "9999"]
+            }
+          }
+        },
+        {
+          "name": "PUT Обновить с несуществующей категорией",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"title\": \"Тест\",\n    \"ingredients\": [\n        {\n            \"name\": \"Ингредиент\",\n            \"amount\": \"1\",\n            \"unit\": \"шт\"\n        }\n    ],\n    \"steps\": [\n        {\n            \"description\": \"Шаг 1\",\n            \"order\": 1\n        }\n    ],\n    \"category\": [\n        {\n            \"id\": 9999\n        }\n    ]\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/recipes/1",
+              "host": ["{{base_url}}"],
+              "path": ["api", "recipes", "1"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "🔄 Работа с категориями рецептов",
+      "item": [
+        {
+          "name": "POST Создать рецепт с несколькими категориями",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"title\": \"Куриный суп с лапшой\",\n    \"description\": \"Ароматный куриный суп с домашней лапшой\",\n    \"prep_time\": 20,\n    \"cook_time\": 60,\n    \"difficulty\": \"medium\",\n    \"ingredients\": [\n        {\n            \"name\": \"Курица\",\n            \"amount\": \"500\",\n            \"unit\": \"г\"\n        },\n        {\n            \"name\": \"Лапша\",\n            \"amount\": \"200\",\n            \"unit\": \"г\"\n        },\n        {\n            \"name\": \"Морковь\",\n            \"amount\": \"1\",\n            \"unit\": \"шт\"\n        },\n        {\n            \"name\": \"Лук\",\n            \"amount\": \"1\",\n            \"unit\": \"шт\"\n        },\n        {\n            \"name\": \"Зелень\",\n            \"amount\": \"пучок\",\n            \"unit\": \"\"\n        }\n    ],\n    \"steps\": [\n        {\n            \"description\": \"Отварить курицу до готовности\",\n            \"order\": 1,\n            \"timer\": 40\n        },\n        {\n            \"description\": \"Нарезать овощи\",\n            \"order\": 2\n        },\n        {\n            \"description\": \"Добавить овощи в бульон, варить 15 минут\",\n            \"order\": 3,\n            \"timer\": 15\n        },\n        {\n            \"description\": \"Добавить лапшу, варить 5 минут\",\n            \"order\": 4,\n            \"timer\": 5\n        },\n        {\n            \"description\": \"Добавить зелень\",\n            \"order\": 5\n        }\n    ],\n    \"category\": [\n        {\n            \"id\": 2\n        },\n        {\n            \"id\": 11\n        },\n        {\n            \"id\": 9\n        }\n    ]\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/recipes",
+              "host": ["{{base_url}}"],
+              "path": ["api", "recipes"]
+            }
+          }
+        },
+        {
+          "name": "GET Рецепты в категории Супы",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/recipes?category=11",
+              "host": ["{{base_url}}"],
+              "path": ["api", "recipes"],
+              "query": [
+                {
+                  "key": "category",
+                  "value": "11"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://localhost:8080"
+    }
+  ],
+  "event": [
+    {
+      "listen": "prerequest",
+      "script": {
+        "type": "text/javascript",
+        "exec": [
+          ""
+        ]
+      }
+    },
+    {
+      "listen": "test",
+      "script": {
+        "type": "text/javascript",
+        "exec": [
+          "pm.test(\"Status code is 200\", function () {",
+          "    pm.response.to.have.status(200);",
+          "});",
+          "",
+          "pm.test(\"Response time is less than 500ms\", function () {",
+          "    pm.expect(pm.response.responseTime).to.be.below(500);",
+          "});"
+        ]
+      }
+    }
+  ]
+}

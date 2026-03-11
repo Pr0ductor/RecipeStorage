@@ -1,0 +1,103 @@
+scalar Time
+scalar Difficulty
+
+type Recipe {
+  id: Int!
+  title: String!
+  description: String!
+  ingredients: [Ingredient!]!
+  steps: [Step!]!
+  prepTime: Int!
+  cookTime: Int!
+  difficulty: Difficulty!
+  category: [Category!]!
+  createdAt: Time!
+  updatedAt: Time!
+}
+
+type Ingredient {
+  id: Int!
+  name: String!
+  recipeId: Int!
+  amount: String!
+  unit: String!
+}
+
+type Step {
+  id: Int!
+  recipeId: Int!
+  description: String!
+  order: Int!
+  timer: Int
+}
+
+type Category {
+  id: Int!
+  name: String!
+}
+
+input CreateRecipeInput {
+  title: String!
+  description: String!
+  ingredients: [IngredientInput!]!
+  steps: [StepInput!]!
+  prepTime: Int!
+  cookTime: Int!
+  difficulty: Difficulty!
+  category: [CategoryInput!]!
+}
+
+input IngredientInput {
+  name: String!
+  amount: String!
+  unit: String!
+}
+
+input StepInput {
+  description: String!
+  order: Int!
+  timer: Int
+}
+
+input CategoryInput {
+  id: Int!
+}
+
+input UpdateRecipeInput {
+  id: Int!
+  title: String!
+  description: String!
+  ingredients: [IngredientInput!]!
+  steps: [StepInput!]!
+  prepTime: Int!
+  cookTime: Int!
+  difficulty: Difficulty!
+  category: [CategoryInput!]!
+}
+
+input CreateCategoryInput {
+  name: String!
+}
+
+input UpdateCategoryInput {
+  id: Int!
+  name: String!
+}
+
+type Query {
+  recipe(id: Int!): Recipe
+  recipes(search: String, categoryId: Int): [Recipe!]!
+  
+  category(id: Int!): Category
+  categories: [Category!]!
+}
+
+type Mutation {
+  createRecipe(input: CreateRecipeInput!): Int!
+  updateRecipe(input: UpdateRecipeInput!): Boolean!
+  deleteRecipe(id: Int!): Boolean!
+
+  createCategory(input: CreateCategoryInput!): Int!
+  updateCategory(input: UpdateCategoryInput!): Boolean!
+  deleteCategory(id: Int!): Boolean!
+}
